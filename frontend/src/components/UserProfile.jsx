@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import UserNav from '../components/UserNav';
 import PreviousBtn from '../components/Previous';
 import { useNavigate  } from 'react-router-dom';
+import { API_URL } from "../config";
 // import { Error } from 'mongoose';
 import Previous from '../components/Previous';
 import React, { useState, useEffect } from 'react';
@@ -14,7 +15,7 @@ const UserProfile = () => {
 
     const getPosts = async(e) =>{
 
-        const response = await fetch("http://localhost:4005/api/blog/retrieve",{
+        const response = await fetch(`${API_URL}/api/blog/retrieve`,{
             method:'POST',
             body: JSON.stringify(username),
             headers:{

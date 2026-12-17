@@ -2,6 +2,7 @@ import { useEffect,useState } from 'react';
 import { Link } from 'react-router-dom';
 import SettingDetails from './SettingDetails';
 import { useAuthContext } from "../hooks/useAuthContext";
+import { API_URL } from "../config";
 
 
 const Settings = () => {
@@ -14,7 +15,7 @@ const Settings = () => {
         const fetchCurUser = async() =>{
             // console.log(user.user._id)
            
-            const response = await fetch(`${process.env.REACT_APP_API_URL}/api/users/getUserById/${user.user._id}`,{
+            const response = await fetch(`${API_URL}/api/users/getUserById/${user.user._id}`,{
                 headers:{
                     'Authorization':`Bearer ${user.token}`,
                 }

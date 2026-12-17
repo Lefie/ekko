@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { API_URL } from "../config";
 // left & right margins: 6
 import { useAuthContext } from "../hooks/useAuthContext";
 import { useState,useEffect } from 'react';
@@ -62,7 +63,7 @@ const SettingDetails = ({u}) =>{
             username,email,intro,worldview
         }
         // console.log(updateInfo)
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/users/updateUser/${user.user._id}`,{
+        const response = await fetch(`${API_URL}/api/users/updateUser/${user.user._id}`,{
             method:'PATCH',
             body: JSON.stringify(updateInfo),
             headers:{

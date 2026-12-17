@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import PreviousBtn from '../components/Previous';
 import { useState } from 'react';
 import { useNavigate  } from 'react-router-dom';
+import { API_URL } from "../config";
 // import { Error } from 'mongoose';
 import Previous from '../components/Previous';
 import { useAuthContext } from '../hooks/useAuthContext';
@@ -34,7 +35,7 @@ const Post = () => {
         // console.log(userInput)
      
 
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/blog/add`,{
+        const response = await fetch(`${API_URL}/api/blog/add`,{
             method:'POST',
             body: JSON.stringify(userInput),
             headers:{

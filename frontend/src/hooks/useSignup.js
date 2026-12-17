@@ -1,6 +1,7 @@
 import { useAuthContext } from "./useAuthContext"
 import { useState } from "react";
 import { useNavigate  } from 'react-router-dom';
+import { API_URL } from "../config";
 
 export const useSignup = () =>{
     const [error,setError] = useState(null);
@@ -13,7 +14,7 @@ export const useSignup = () =>{
         setError(null);
         const user = {username,email,password};
 
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/users/signup`,{
+        const response = await fetch(`${API_URL}/api/users/signup`,{
             method:'POST',
             body: JSON.stringify(user),
             headers:{

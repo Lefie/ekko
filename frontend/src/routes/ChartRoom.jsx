@@ -1,6 +1,7 @@
 
 import React, { Component } from 'react';
 import io from 'socket.io-client';
+import { API_URL } from "../config";
 
 class ChatRoom extends Component {
     constructor(props) {
@@ -9,7 +10,7 @@ class ChatRoom extends Component {
         let { roomid } = this.props.params;
         // console.log(roomid, 'roomid');
         if (!this.socket) {
-            this.socket = io(`${process.env.REACT_APP_API_URL}`, { query: { room: roomid } });
+            this.socket = io(`${API_URL}`, { query: { room: roomid } });
         }
         this.state = {
             inputText: '',

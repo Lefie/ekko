@@ -6,6 +6,7 @@ import Bloglist from './BlogList';
 import Interestlist from './InterestList';
 import { useAuthContext } from '../hooks/useAuthContext';
 import { useParams } from 'react-router-dom';
+import { API_URL } from "../config";
 
 
 const Profile = (props) => {
@@ -21,7 +22,7 @@ const Profile = (props) => {
     useEffect(()=>{
         
         const fetchUser = async() => {
-            const response = await fetch(`${process.env.REACT_APP_API_URL}/api/users/getUser/${username}`);
+            const response = await fetch(`${API_URL}/api/users/getUser/${username}`);
             const json = await response.json();
             
           
@@ -34,7 +35,7 @@ const Profile = (props) => {
 
     useEffect(()=>{
         const fetchBlogs = async() =>{
-            const response = await fetch(`${process.env.REACT_APP_API_URL}/api/blog/getPosts/${username}`);
+            const response = await fetch(`${API_URL}/api/blog/getPosts/${username}`);
             const json = await response.json();
             // console.log(json)
             setBlogs(json);

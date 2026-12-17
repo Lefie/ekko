@@ -13,17 +13,23 @@ const blogRoutes = require("./routes/blog");
 //register the express app
 const app = express();
 
+// Frontend origins allowed to call the API (comma-separated in CLIENT_URL).
+const allowedOrigins = (process.env.CLIENT_URL || "")
+    .split(",").map((u) => u.trim().replace(/\/+$/, "")).filter(Boolean)
+    .concat(["http://localhost:3000"]);
+const PORT = process.env.PORT || 4000;
+
 //config the socket io
 const server = http.createServer(app)
 const io = sio(server, {
     cors: {
-        origin: ["https://ekko-frontend.herokuapp.com", "http://localhost:3000"],
+        origin: allowedOrigins,
         credentials: true,
     }
 });
 
 //middleware
-app.use(cors()); //request from any dom.
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json()); //getting access to req.body
 app.use('/api/users', userRoutes);
 app.use('/api/rooms', roomRoutes);
@@ -54,14 +60,14 @@ app.use('/api/rooms', roomRoutes);
 //connecting to mongo db
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
-        server.listen(process.env.PORT, () => {
-            console.log("Connected to db and listening on port", process.env.PORT);
-            console.log("Socket listening on port", process.env.PORT);
+        server.listen(PORT, () => {
+            console.log("Connected to db and listening on port", PORT);
+            console.log("Socket listening on port", PORT);
         });
     })
     .catch((error) => {
-        console.log("Bad news! Something went wrong");
-        console.log(error);
+        console.error("Could not connect to MongoDB:", error.message);
+        process.exit(1);
 });
 
 /* **********SESSIONS FRAMEWORK********* */

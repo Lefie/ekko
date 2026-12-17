@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import fish from '../img/fish.png';
+import { API_URL } from "../config";
 // left & right margins: 6
 import { useAuthContext } from '../hooks/useAuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -36,7 +37,7 @@ const Interest = () => {
         e.preventDefault();
         const newUser = {username:user.user.username,interests};
 
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/users/interests`,{
+        const response = await fetch(`${API_URL}/api/users/interests`,{
             method:'POST',
             body: JSON.stringify(newUser),
             headers:{

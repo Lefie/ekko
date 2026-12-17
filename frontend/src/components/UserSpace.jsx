@@ -4,6 +4,7 @@ import UserNav from './UserNav';
 import Bloglist from './BlogList';
 import Interestlist from './InterestList';
 import { useAuthContext } from '../hooks/useAuthContext';
+import { API_URL } from "../config";
 
 
 const UserSpace = () => {
@@ -18,7 +19,7 @@ const UserSpace = () => {
 
     useEffect(()=>{
         const fetchBlogs = async() =>{
-            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/blog/getPosts`);
+            const res = await fetch(`${API_URL}/api/blog/getPosts`);
             const parsed = await res.json();
             // console.log(parsed);
             setBlogs(parsed)

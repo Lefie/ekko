@@ -4,6 +4,7 @@ import { useAuthContext, user } from "../hooks/useAuthContext";
 import { useState } from 'react';
 import { useNavigate  } from 'react-router-dom';
 import React from 'react';
+import { API_URL } from "../config";
 
 const CreateProfile = () => {
     const { user } = useAuthContext()
@@ -19,7 +20,7 @@ const CreateProfile = () => {
         
         // console.log(newUser);
 
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/users/worldview`,{
+        const response = await fetch(`${API_URL}/api/users/worldview`,{
             method:'POST',
             body: JSON.stringify(newUser),
             headers:{

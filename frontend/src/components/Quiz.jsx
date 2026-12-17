@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import React from 'react';
+import { API_URL } from "../config";
 // left & right margins: 6
 
 import { useAuthContext } from "../hooks/useAuthContext";
@@ -17,7 +18,7 @@ const Quiz = () => {
         e.preventDefault();
         const newUser = {username:user.user.username,intro};
 
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/users/intro`,{
+        const response = await fetch(`${API_URL}/api/users/intro`,{
             method:'POST',
             body: JSON.stringify(newUser),
             headers:{

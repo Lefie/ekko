@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useAuthContext, user } from "../hooks/useAuthContext";
 import userImageHolder from '../img/user-img-holder.png';
 import Previous from '../components/Previous';
+import { API_URL } from "../config";
 
 import React, { useState, useEffect } from 'react';
 
@@ -15,7 +16,7 @@ const Discover = () => {
             alert("Please Login!");
             return;
         }
-        fetch(`${process.env.REACT_APP_API_URL}/api/users/getUsers`,{
+        fetch(`${API_URL}/api/users/getUsers`,{
             method:'GET',
             headers:{
                 'Content-Type' : "application/json",

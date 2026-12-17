@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
+import { API_URL } from "../config";
 // left & right margins: 6
 import { useAuthContext } from "../hooks/useAuthContext";
 import UserDetails from './UserDetails';
@@ -20,7 +21,7 @@ const SimilarUsers = () => {
         const fetchSimilarUsers = async() => {
         
            
-            const response = await fetch(`${process.env.REACT_APP_API_URL}/api/users/recommend/${user.user._id}`,{
+            const response = await fetch(`${API_URL}/api/users/recommend/${user.user._id}`,{
                 headers:{
                     'Authorization':`Bearer ${user.token}`,
                 }
